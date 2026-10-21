@@ -252,7 +252,9 @@ export const QueryContainer: React.FC<React.PropsWithChildren<QueryContainerProp
       onDetail ||
       detailUri ||
       detailProps ||
-      getActionButtonProps
+      getActionButtonProps ||
+      // 只有 getMoreActionProps 时也要出「操作」列，否则「更多」下拉没有落脚点
+      getMoreActionProps
     )
 
     let tableColumns = columns
