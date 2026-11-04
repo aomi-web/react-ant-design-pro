@@ -290,7 +290,7 @@ export const QueryContainer: React.FC<React.PropsWithChildren<QueryContainerProp
           width="80%"
           {...detailModalProps}
         >
-          <Space orientation="vertical" size="medium" style={{ display: "flex" }}>
+          <Space orientation="vertical" size="large" style={{ display: "flex" }}>
             {(typeof detailProps === "function"
               ? detailProps(detailConfig.record)
               : detailProps
