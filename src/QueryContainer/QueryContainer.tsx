@@ -290,12 +290,14 @@ export const QueryContainer: React.FC<React.PropsWithChildren<QueryContainerProp
           width="80%"
           {...detailModalProps}
         >
-          {(typeof detailProps === "function"
-            ? detailProps(detailConfig.record)
-            : detailProps
-          )?.map((item, index) => (
-            <ProDescriptions dataSource={detailConfig.record} column={4} {...item} key={index} />
-          ))}
+          <Space orientation="vertical" size="medium" style={{ display: "flex" }}>
+            {(typeof detailProps === "function"
+              ? detailProps(detailConfig.record)
+              : detailProps
+            )?.map((item, index) => (
+              <ProDescriptions dataSource={detailConfig.record} column={4} {...item} key={index} />
+            ))}
+          </Space>
         </Modal>
         {children}
       </PageContainer>
