@@ -201,7 +201,7 @@ export const QueryContainer: React.FC<React.PropsWithChildren<QueryContainerProp
       })
 
       return (
-        <Space size={0}>
+        <Space size="small">
           {inlineNodes}
           {moreItems.length > 0 && (
             <Dropdown menu={{ items: moreItems }}>
