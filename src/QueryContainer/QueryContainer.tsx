@@ -55,6 +55,8 @@ export interface QueryContainerProps<T, U extends ParamsType> {
   detailProps?: Array<ProDescriptionsProps> | ((record: any) => Array<ProDescriptionsProps>)
   detailModalProps?: ModalProps
 
+  getToolbarActionProps?: (state: QueryContainerState<T>) => Array<ActionButtonProps>
+
   getActionButtonProps?: (state: QueryContainerState<T>) => Array<ActionButtonProps>
 
   getMoreActionProps?: (state: QueryContainerState<T>) => Array<ActionButtonProps>
@@ -87,6 +89,7 @@ export const QueryContainer: React.FC<React.PropsWithChildren<QueryContainerProp
       editDisabled,
       onDelete,
       delAuthorities,
+      getToolbarActionProps,
       getActionButtonProps,
       getMoreActionProps,
       container,
@@ -102,6 +105,10 @@ export const QueryContainer: React.FC<React.PropsWithChildren<QueryContainerProp
       visible: false,
       record: {},
     })
+
+    const [selectedRows, setSelectedRows] = useState<Array<any>>([])
+    const [selectedRowKeys, setSelectedRowKeys] = useState<Array<string>>([])
+    const [rowSelectMethod, setRowSelectMethod] = useState<RowSelectMethod>()
 
     const { rowSelection, toolbar, columns = [], ...otherTable } = table || {}
 
@@ -214,8 +221,12 @@ export const QueryContainer: React.FC<React.PropsWithChildren<QueryContainerProp
       )
     }
 
-    // 顶部 toolbar：只保留「新增」
+    // 顶部 toolbar：自定义批量操作 +「新增」
     const toolbarButtons: Array<ActionButtonProps> = []
+    getToolbarActionProps &&
+      toolbarButtons.push(
+        ...getToolbarActionProps({ selectedRows, selectedRowKeys, rowSelectMethod }),
+      )
     if (onAdd || addUri) {
       toolbarButtons.push({
         authorities: addAuthorities,
@@ -240,6 +251,9 @@ export const QueryContainer: React.FC<React.PropsWithChildren<QueryContainerProp
       type: "radio",
       ...rowSelection,
       onChange: (keys, rows, info) => {
+        setSelectedRowKeys(keys as Array<string>)
+        setSelectedRows(rows as Array<any>)
+        setRowSelectMethod(info?.type)
         const rs = rowSelection as TableRowSelection | false
         if (rs && rs.onChange) rs.onChange(keys, rows, info)
       },
