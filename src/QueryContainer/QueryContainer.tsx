@@ -294,7 +294,7 @@ export const QueryContainer: React.FC<React.PropsWithChildren<QueryContainerProp
           actionRef={actionRef}
           scroll={{ x: "max-content", scrollToFirstRowOnChange: true }}
           columns={tableColumns}
-          rowSelection={newRowSelection}
+          rowSelection={rowSelection === false ? false : newRowSelection}
           toolbar={{ actions, ...toolbar }}
           {...otherTable}
         />
